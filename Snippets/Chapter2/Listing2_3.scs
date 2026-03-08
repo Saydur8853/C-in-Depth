@@ -1,0 +1,3 @@
+string[] strings = new string[5];
+object[] objects = strings;           #1
+objects[0] = new object();            #2

@@ -1,0 +1,23 @@
+List<ThreadStart> list = new List<ThreadStart>();
+
+for (int index=0; index < 5; index++)
+{
+    int counter = index*10;
+    list.Add (delegate                       
+        {                                    
+            Console.WriteLine(counter);
+            counter++;
+        }
+    );
+}
+
+foreach (ThreadStart t in list)
+{
+    t();
+}
+
+list[0]();
+list[0]();
+list[0]();
+
+list[1]();

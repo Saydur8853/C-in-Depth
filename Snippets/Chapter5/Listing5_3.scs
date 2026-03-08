@@ -1,0 +1,17 @@
+delegate Stream StreamFactory();
+
+static MemoryStream GenerateRandomData()
+{
+    byte[] buffer = new byte[16];
+    new Random().NextBytes(buffer);       
+    return new MemoryStream(buffer);
+}
+...
+StreamFactory factory = GenerateRandomData;
+
+Stream stream = factory();
+int data;
+while ( (data=stream.ReadByte()) != -1)
+{
+    Console.WriteLine(data);
+}

@@ -1,0 +1,315 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="SkeetysoftDefectsModel.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2005" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2006/04/edm/ssdl">
+        <EntityContainer Name="SkeetysoftDefectsModelStoreContainer">
+          <EntitySet Name="Defect" EntityType="SkeetysoftDefectsModel.Store.Defect" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="DefectUser" EntityType="SkeetysoftDefectsModel.Store.DefectUser" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="NotificationSubscription" EntityType="SkeetysoftDefectsModel.Store.NotificationSubscription" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="Project" EntityType="SkeetysoftDefectsModel.Store.Project" store:Type="Tables" Schema="dbo" />
+          <AssociationSet Name="DefectAssignee" Association="SkeetysoftDefectsModel.Store.DefectAssignee">
+            <End Role="DefectUser" EntitySet="DefectUser" />
+            <End Role="Defect" EntitySet="Defect" />
+          </AssociationSet>
+          <AssociationSet Name="DefectCreator" Association="SkeetysoftDefectsModel.Store.DefectCreator">
+            <End Role="DefectUser" EntitySet="DefectUser" />
+            <End Role="Defect" EntitySet="Defect" />
+          </AssociationSet>
+          <AssociationSet Name="Project_Defect" Association="SkeetysoftDefectsModel.Store.Project_Defect">
+            <End Role="Project" EntitySet="Project" />
+            <End Role="Defect" EntitySet="Defect" />
+          </AssociationSet>
+          <AssociationSet Name="Project_NotificationSubscription" Association="SkeetysoftDefectsModel.Store.Project_NotificationSubscription">
+            <End Role="Project" EntitySet="Project" />
+            <End Role="NotificationSubscription" EntitySet="NotificationSubscription" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Defect">
+          <Key>
+            <PropertyRef Name="DefectID" />
+          </Key>
+          <Property Name="DefectID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Created" Type="datetime" Nullable="false" />
+          <Property Name="LastModified" Type="datetime" Nullable="false" />
+          <Property Name="Summary" Type="nvarchar" Nullable="false" MaxLength="255" />
+          <Property Name="Severity" Type="tinyint" Nullable="false" />
+          <Property Name="Status" Type="tinyint" Nullable="false" />
+          <Property Name="AssignedToUserID" Type="int" />
+          <Property Name="CreatedByUserID" Type="int" Nullable="false" />
+          <Property Name="ProjectID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DefectUser">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="50" />
+          <Property Name="UserType" Type="tinyint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NotificationSubscription">
+          <Key>
+            <PropertyRef Name="NotificationSubscriptionID" />
+          </Key>
+          <Property Name="NotificationSubscriptionID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="ProjectID" Type="int" Nullable="false" />
+          <Property Name="EmailAddress" Type="nvarchar" Nullable="false" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="Project">
+          <Key>
+            <PropertyRef Name="ProjectID" />
+          </Key>
+          <Property Name="ProjectID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="20" />
+        </EntityType>
+        <Association Name="DefectAssignee">
+          <End Role="DefectUser" Type="SkeetysoftDefectsModel.Store.DefectUser" Multiplicity="0..1" />
+          <End Role="Defect" Type="SkeetysoftDefectsModel.Store.Defect" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DefectUser">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Defect">
+              <PropertyRef Name="AssignedToUserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="DefectCreator">
+          <End Role="DefectUser" Type="SkeetysoftDefectsModel.Store.DefectUser" Multiplicity="1" />
+          <End Role="Defect" Type="SkeetysoftDefectsModel.Store.Defect" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DefectUser">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Defect">
+              <PropertyRef Name="CreatedByUserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="Project_Defect">
+          <End Role="Project" Type="SkeetysoftDefectsModel.Store.Project" Multiplicity="1" />
+          <End Role="Defect" Type="SkeetysoftDefectsModel.Store.Defect" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Project">
+              <PropertyRef Name="ProjectID" />
+            </Principal>
+            <Dependent Role="Defect">
+              <PropertyRef Name="ProjectID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="Project_NotificationSubscription">
+          <End Role="Project" Type="SkeetysoftDefectsModel.Store.Project" Multiplicity="1" />
+          <End Role="NotificationSubscription" Type="SkeetysoftDefectsModel.Store.NotificationSubscription" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Project">
+              <PropertyRef Name="ProjectID" />
+            </Principal>
+            <Dependent Role="NotificationSubscription">
+              <PropertyRef Name="ProjectID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="EntityFramework" Alias="Self" xmlns="http://schemas.microsoft.com/ado/2006/04/edm">
+        <EntityContainer Name="DefectModel">
+          <EntitySet Name="Defect" EntityType="EntityFramework.Defect" />
+          <EntitySet Name="DefectUser" EntityType="EntityFramework.DefectUser" />
+          <EntitySet Name="NotificationSubscription" EntityType="EntityFramework.NotificationSubscription" />
+          <EntitySet Name="Project" EntityType="EntityFramework.Project" />
+          <AssociationSet Name="DefectAssignee" Association="EntityFramework.Assignee">
+            <End Role="DefectUser" EntitySet="DefectUser" />
+            <End Role="Defect" EntitySet="Defect" />
+          </AssociationSet>
+          <AssociationSet Name="DefectCreator" Association="EntityFramework.Creator">
+            <End Role="DefectUser" EntitySet="DefectUser" />
+            <End Role="Defect" EntitySet="Defect" />
+          </AssociationSet>
+          <AssociationSet Name="Project_Defect" Association="EntityFramework.Project_Defect">
+            <End Role="Project" EntitySet="Project" />
+            <End Role="Defect" EntitySet="Defect" />
+          </AssociationSet>
+          <AssociationSet Name="Project_NotificationSubscription" Association="EntityFramework.Project_NotificationSubscription">
+            <End Role="Project" EntitySet="Project" />
+            <End Role="NotificationSubscription" EntitySet="NotificationSubscription" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Defect">
+          <Key>
+            <PropertyRef Name="DefectID" />
+          </Key>
+          <Property Name="DefectID" Type="Int32" Nullable="false" />
+          <Property Name="Created" Type="DateTime" Nullable="false" />
+          <Property Name="LastModified" Type="DateTime" Nullable="false" />
+          <Property Name="Summary" Type="String" Nullable="false" MaxLength="255" Unicode="true" FixedLength="false" />
+          <Property Name="Severity" Type="Byte" Nullable="false" />
+          <Property Name="Status" Type="Byte" Nullable="false" />
+          <NavigationProperty Name="Assignee" Relationship="EntityFramework.Assignee" FromRole="Defect" ToRole="DefectUser" />
+          <NavigationProperty Name="Creator" Relationship="EntityFramework.Creator" FromRole="Defect" ToRole="DefectUser" />
+          <NavigationProperty Name="Project" Relationship="EntityFramework.Project_Defect" FromRole="Defect" ToRole="Project" />
+        </EntityType>
+        <EntityType Name="DefectUser">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
+          <Property Name="UserType" Type="Byte" Nullable="false" />
+          <NavigationProperty Name="CreatedDefects" Relationship="EntityFramework.Assignee" FromRole="DefectUser" ToRole="Defect" />
+          <NavigationProperty Name="AssignedDefects" Relationship="EntityFramework.Creator" FromRole="DefectUser" ToRole="Defect" />
+        </EntityType>
+        <EntityType Name="NotificationSubscription">
+          <Key>
+            <PropertyRef Name="NotificationSubscriptionID" />
+          </Key>
+          <Property Name="NotificationSubscriptionID" Type="Int32" Nullable="false" />
+          <Property Name="EmailAddress" Type="String" Nullable="false" MaxLength="80" Unicode="true" FixedLength="false" />
+          <NavigationProperty Name="Project" Relationship="EntityFramework.Project_NotificationSubscription" FromRole="NotificationSubscription" ToRole="Project" />
+        </EntityType>
+        <EntityType Name="Project">
+          <Key>
+            <PropertyRef Name="ProjectID" />
+          </Key>
+          <Property Name="ProjectID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="20" Unicode="true" FixedLength="false" />
+          <NavigationProperty Name="Defect" Relationship="EntityFramework.Project_Defect" FromRole="Project" ToRole="Defect" />
+          <NavigationProperty Name="NotificationSubscription" Relationship="EntityFramework.Project_NotificationSubscription" FromRole="Project" ToRole="NotificationSubscription" />
+        </EntityType>
+        <Association Name="Assignee">
+          <End Role="DefectUser" Type="EntityFramework.DefectUser" Multiplicity="0..1" />
+          <End Role="Defect" Type="EntityFramework.Defect" Multiplicity="*" />
+        </Association>
+        <Association Name="Creator">
+          <End Role="DefectUser" Type="EntityFramework.DefectUser" Multiplicity="1" />
+          <End Role="Defect" Type="EntityFramework.Defect" Multiplicity="*" />
+        </Association>
+        <Association Name="Project_Defect">
+          <End Role="Project" Type="EntityFramework.Project" Multiplicity="1" />
+          <End Role="Defect" Type="EntityFramework.Defect" Multiplicity="*" />
+        </Association>
+        <Association Name="Project_NotificationSubscription">
+          <End Role="Project" Type="EntityFramework.Project" Multiplicity="1" />
+          <End Role="NotificationSubscription" Type="EntityFramework.NotificationSubscription" Multiplicity="*" />
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="urn:schemas-microsoft-com:windows:storage:mapping:CS">
+        <EntityContainerMapping StorageEntityContainer="SkeetysoftDefectsModelStoreContainer" CdmEntityContainer="DefectModel">
+          <EntitySetMapping Name="Defect">
+            <EntityTypeMapping TypeName="IsTypeOf(EntityFramework.Defect)">
+              <MappingFragment StoreEntitySet="Defect">
+                <ScalarProperty Name="DefectID" ColumnName="DefectID" />
+                <ScalarProperty Name="Created" ColumnName="Created" />
+                <ScalarProperty Name="LastModified" ColumnName="LastModified" />
+                <ScalarProperty Name="Summary" ColumnName="Summary" />
+                <ScalarProperty Name="Severity" ColumnName="Severity" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DefectUser">
+            <EntityTypeMapping TypeName="IsTypeOf(EntityFramework.DefectUser)">
+              <MappingFragment StoreEntitySet="DefectUser">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="UserType" ColumnName="UserType" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NotificationSubscription">
+            <EntityTypeMapping TypeName="IsTypeOf(EntityFramework.NotificationSubscription)">
+              <MappingFragment StoreEntitySet="NotificationSubscription">
+                <ScalarProperty Name="NotificationSubscriptionID" ColumnName="NotificationSubscriptionID" />
+                <ScalarProperty Name="EmailAddress" ColumnName="EmailAddress" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Project">
+            <EntityTypeMapping TypeName="IsTypeOf(EntityFramework.Project)">
+              <MappingFragment StoreEntitySet="Project">
+                <ScalarProperty Name="ProjectID" ColumnName="ProjectID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="DefectAssignee" TypeName="EntityFramework.Assignee" StoreEntitySet="Defect">
+            <EndProperty Name="DefectUser">
+              <ScalarProperty Name="UserID" ColumnName="AssignedToUserID" />
+            </EndProperty>
+            <EndProperty Name="Defect">
+              <ScalarProperty Name="DefectID" ColumnName="DefectID" />
+            </EndProperty>
+            <Condition ColumnName="AssignedToUserID" IsNull="false" />
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="DefectCreator" TypeName="EntityFramework.Creator" StoreEntitySet="Defect">
+            <EndProperty Name="DefectUser">
+              <ScalarProperty Name="UserID" ColumnName="CreatedByUserID" />
+            </EndProperty>
+            <EndProperty Name="Defect">
+              <ScalarProperty Name="DefectID" ColumnName="DefectID" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="Project_Defect" TypeName="EntityFramework.Project_Defect" StoreEntitySet="Defect">
+            <EndProperty Name="Project">
+              <ScalarProperty Name="ProjectID" ColumnName="ProjectID" />
+            </EndProperty>
+            <EndProperty Name="Defect">
+              <ScalarProperty Name="DefectID" ColumnName="DefectID" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="Project_NotificationSubscription" TypeName="EntityFramework.Project_NotificationSubscription" StoreEntitySet="NotificationSubscription">
+            <EndProperty Name="Project">
+              <ScalarProperty Name="ProjectID" ColumnName="ProjectID" />
+            </EndProperty>
+            <EndProperty Name="NotificationSubscription">
+              <ScalarProperty Name="NotificationSubscriptionID" ColumnName="NotificationSubscriptionID" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2007/06/edmx">
+    <edmx:Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </edmx:Connection>
+    <edmx:Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+      </DesignerInfoPropertySet>
+    </edmx:Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram Name="DefectModel">
+        <EntityTypeShape EntityType="EntityFrameworkModel.Defect" Width="1.5" PointX="5" PointY="3.5" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="EntityFrameworkModel.DefectUser" Width="1.5" PointX="8" PointY="3.75" Height="1.9802864583333335" IsExpanded="true" />
+        <EntityTypeShape EntityType="EntityFrameworkModel.NotificationSubscription" Width="1.5" PointX="8" PointY="1.125" Height="1.5956835937499996" IsExpanded="true" />
+        <EntityTypeShape EntityType="EntityFrameworkModel.Project" Width="1.5" PointX="5.125" PointY="1" Height="1.7879850260416665" IsExpanded="true" />
+        <AssociationConnector Association="EntityFrameworkModel.DefectAssignee" ManuallyRouted="false">
+          <ConnectorPoint PointX="8" PointY="4.7401432291666667" />
+          <ConnectorPoint PointX="6.5" PointY="4.7401432291666667" />
+          </AssociationConnector>
+        <AssociationConnector Association="EntityFrameworkModel.DefectCreator" ManuallyRouted="false">
+          <ConnectorPoint PointX="8" PointY="4.1825716145833329" />
+          <ConnectorPoint PointX="6.5" PointY="4.1825716145833329" />
+          </AssociationConnector>
+        <AssociationConnector Association="EntityFrameworkModel.Project_Defect" ManuallyRouted="false">
+          <ConnectorPoint PointX="5.8125" PointY="2.7879850260416665" />
+          <ConnectorPoint PointX="5.8125" PointY="3.5" />
+          </AssociationConnector>
+        <AssociationConnector Association="EntityFrameworkModel.Project_NotificationSubscription" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.625" PointY="1.9228417968749998" />
+          <ConnectorPoint PointX="8" PointY="1.9228417968749998" />
+          </AssociationConnector></Diagram></edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

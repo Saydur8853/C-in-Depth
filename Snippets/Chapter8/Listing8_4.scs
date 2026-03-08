@@ -1,0 +1,3 @@
+var tom = new { Name = "Tom", Age = 4 };     
+var holly = new { Name = "Holly", Age = 31 };
+var jon = new { Name = "Jon", Age = 31 };

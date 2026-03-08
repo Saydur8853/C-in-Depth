@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="BuildKit"
+         xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  
+  <!-- See http://msbuildtasks.tigris.org -->
+  <Import Project="$(MSBuildExtensionsPath)\MSBuildCommunityTasks\MSBuild.Community.Tasks.Targets"/>
+
+  <PropertyGroup>
+    <OutputDirectory>tmp</OutputDirectory>
+  </PropertyGroup>
+
+  <Target Name="BuildKit">
+    <!-- Clean up -->
+    <RemoveDir Directories="$(OutputDirectory)" />
+    <MakeDir Directories="$(OutputDirectory)" />
+    
+    
+    <!-- Work out where we are... -->
+    <SvnInfo LocalPath=".">
+      <Output TaskParameter="RepositoryPath" PropertyName="SvnUrl" />
+    </SvnInfo>
+    
+    <!-- ... and what the latest version is -->
+    <SvnInfo RepositoryPath="$(SvnUrl)">
+      <Output TaskParameter="LastChangedRevision" PropertyName="Revision" />
+    </SvnInfo>
+
+    <!-- Fetch the source -->
+    <SvnExport RepositoryPath="$(SvnUrl)"
+               LocalPath="$(OutputDirectory)\C# In Depth"
+               Revision="$(LastRevision)" />
+              
+    
+    <!-- Zip up the source -->    
+    <ItemGroup>
+      <ZipFiles Include="$(OutputDirectory)\C# In Depth\**" />
+    </ItemGroup>
+    
+    <Zip WorkingDirectory="$(OutputDirectory)"
+         ZipFileName="$(OutputDirectory)\fullsource.zip"
+         Files="@(ZipFiles)" />
+               
+    <MsBuild Projects="$(OutputDirectory)\C# In Depth\Chapter12\Chapter12.sln" 
+             Properties="Configuration=Debug" />
+    <MsBuild Projects="$(OutputDirectory)\C# In Depth\OtherChapters\OtherChapters VS2008.sln" 
+             Properties="Configuration=Debug" />
+    <MsBuild Projects="$(OutputDirectory)\C# In Depth\Snippy\Snippy.sln" 
+             Properties="Configuration=Debug" />
+  
+    <MakeDir Directories="$(OutputDirectory)\Snippy" />
+    <MakeDir Directories="$(OutputDirectory)\Snippets" />
+    
+    <ItemGroup>
+      <SnippyFilesSrc Include="$(OutputDirectory)\C# in Depth\Snippy\Snippy\bin\debug\**" />
+      <SnippetFilesSrc Include="$(OutputDirectory)\C# in Depth\Snippets\**" />
+    </ItemGroup>
+
+    <Copy DestinationFolder="$(OutputDirectory)\Snippy"
+          SourceFiles="@(SnippyFilesSrc)" />
+    <Copy DestinationFolder="$(OutputDirectory)\Snippets"
+          SourceFiles="@(SnippetFilesSrc)" />
+  
+    <ItemGroup>
+      <SnippyFiles Include="$(OutputDirectory)\Snippy\**" />
+      <SnippetFiles Include="$(OutputDirectory)\Snippets\**" />
+    </ItemGroup>
+    
+    <Zip WorkingDirectory="$(OutputDirectory)"
+         ZipFileName="$(OutputDirectory)\snippy.zip"
+         Files="@(SnippyFiles);@(SnippetFiles)" />
+
+  </Target>
+ 
+
+</Project>

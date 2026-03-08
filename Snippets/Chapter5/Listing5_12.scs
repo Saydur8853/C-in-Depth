@@ -1,0 +1,16 @@
+static ThreadStart CreateDelegateInstance()
+{
+    int counter = 5;
+    
+    ThreadStart ret = delegate
+        {
+            Console.WriteLine(counter);
+            counter++;
+        };
+    ret();
+    return ret;
+}
+...
+ThreadStart x = CreateDelegateInstance();
+x();
+x();
